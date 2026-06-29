@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบเรียนออนไลน์: องค์ประกอบของคอมพิวเตอร์</title>
+
+    <!-- Font Awesome สำหรับไอคอนเมนู -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* --- Reset & Global Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Noto Sans Thai', sans-serif;
+            scroll-behavior: smooth; /* ทำให้เวลาคลิกเมนูแล้วหน้าจอเลื่อนลงมาอย่างนุ่มนวล */
+        }
+
+        body {
+            display: flex;
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        /* --- Sidebar Style --- */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #1E293B;
+            color: #ffffff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            padding: 25px 20px;
+            background: #0f172a;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Menu & Hover Effect --- */
+        .sidebar ul li a {
+            display: flex;
+            align-items: center;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px 20px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar ul li a i {
+            width: 30px;
+            font-size: 18px;
+            opacity: 0.8;
+        }
+
+        .sidebar ul li a:hover {
+            background: #334155;
+            padding-left: 26px;
+            border-left-color: #38bdf8;
+        }
+
+        /* --- Content Style --- */
+        .content {
+            margin-left: 250px;
+            padding: 40px;
+            width: calc(100% - 250px);
+        }
+
+        /* ส่วนต้อนรับด้านบน */
+        .welcome-section {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 35px;
+        }
+
+        .welcome-section h1 {
+            color: #1E293B;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            color: #64748b;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* หัวข้อของแต่ละส่วน */
+        .section-title {
+            color: #1e293b;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* การจัดระเบียบเนื้อหาแบบ Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e2e8f0;
+        }
+
+        .info-card h3 {
+            color: #0f172a;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card h3 i {
+            color: #38bdf8;
+        }
+
+        .info-card p {
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        /* การตกแต่งส่วนผู้จัดทำพิเศษ */
+        .author-card {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a, 100%);
+            color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .author-card h3 {
+            color: #38bdf8 !important;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .author-card p {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        /* ส่วนของแบบทดสอบ */
+        .quiz-box {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 15px;
+        }
+        .quiz-option {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar ส่วนนำทาง (เชื่อมต่อ ID เรียบร้อย) -->
+    <div class="sidebar">
+        <h2>วิชาองค์ประกอบ<br>ของคอมพิวเตอร์</h2>
+        <ul>
+            <li><a href="#home"><i class="fas fa-house"></i> หน้าแรก</a></li>
+            <li><a href="#cpu"><i class="fas fa-microchip"></i> CPU</a></li>
+            <li><a href="#ram"><i class="fas fa-memory"></i> RAM</a></li>
+            <li><a href="#storage"><i class="fas fa-hard-drive"></i> Storage</a></li>
+            <li><a href="#display"><i class="fas fa-desktop"></i> อุปกรณ์แสดงผล</a></li>
+            <li><a href="#input"><i class="fas fa-keyboard"></i> อุปกรณ์รับข้อมูล</a></li>
+            <li><a href="#network"><i class="fas fa-network-wired"></i> ระบบเครือข่าย</a></li>
+            <li><a href="#quiz"><i class="fas fa-book"></i> แบบทดสอบ</a></li>
+            <li><a href="#author"><i class="fas fa-address-card"></i> ผู้จัดทำ</a></li>
+        </ul>
+    </div>
+
+    <!-- Content ส่วนเนื้อหาหลัก -->
+    <div class="content">
+        
+        <!-- #home: ส่วนหัวข้อและข้อความต้อนรับ -->
+        <div id="home" class="welcome-section">
+            <h1>องค์ประกอบของคอมพิวเตอร์ (Computer Components)</h1>
+            <p>ยินดีต้อนรับเข้าสู่ระบบเรียนรู้ออนไลน์ บทเรียนนี้จะพาคุณไปทำความรู้จักกับสถาปัตยกรรมภายในและภายนอกของคอมพิวเตอร์ ซึ่งเป็นรากฐานสำคัญในการทำงานของระบบเทคโนโลยีสารสนเทศในปัจจุบัน</p>
+        </div>
+
+        <!-- #cpu: ส่วนประมวลผลกลาง -->
+        <h2 id="cpu" class="section-title"><i class="fas fa-microchip"></i> หน่วยประมวลผลกลาง (CPU)</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Control Unit (CU)</h3>
+                <p>หน่วยควบคุม ทำหน้าที่ดึงคำสั่งจากหน่วยความจำ ถอดรหัสคำสั่ง และควบคุมการไหลของข้อมูลไปยังส่วนต่าง ๆ ของระบบคอมพิวเตอร์</p>
+            </div>
+            <div class="info-card">
+                <h3>Arithmetic Logic Unit (ALU)</h3>
+                <p>หน่วยคำนวณและตรรกะ ทำหน้าที่คำนวณทางคณิตศาสตร์ (บวก ลบ คูณ หาร) และเปรียบเทียบค่าทางตรรกศาสตร์ (มากกว่า น้อยกว่า เท่ากับ)</p>
+            </div>
+        </div>
+
+        <!-- #ram: หน่วยความจำหลัก -->
+        <h2 id="ram" class="section-title"><i class="fas fa-memory"></i> หน่วยความจำหลัก (RAM)</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>DDR RAM (Double Data Rate)</h3>
+                <p>มาตรฐานหน่วยความจำที่ใช้ในปัจจุบัน มีความเร็วบัสสูง ช่วยส่งผ่านข้อมูลจำนวนมากไปยัง CPU ได้อย่างรวดเร็ว ปัจจุบันขับเคลื่อนด้วยมาตรฐาน DDR4 และ DDR5</p>
+            </div>
+            <div class="info-card">
+                <h3>ลักษณะสำคัญแบบ Volatile</h3>
+                <p>ข้อมูลที่ถูกจัดเก็บในหน่วยความจำ RAM จะหายไปทันทีเมื่อไม่มีกระแสไฟฟ้ามาเลี้ยงระบบหรือเมื่อทำการปิดคอมพิวเตอร์</p>
+            </div>
+        </div>
+
+        <!-- #storage: หน่วยจัดเก็บข้อมูล -->
+        <h2 id="storage" class="section-title"><i class="fas fa-hard-drive"></i> หน่วยจัดเก็บข้อมูล (Storage)</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Solid State Drive (SSD)</h3>
+                <p>ใช้ชิปหน่วยความจำแฟลชในการบันทึกข้อมูล ไม่มีชิ้นส่วนเคลื่อนไหว ทำให้ทนทาน เงียบ และมีความเร็วในการเข้าถึงข้อมูลสูงกว่าฮาร์ดดิสก์แบบเดิมมาก</p>
+            </div>
+            <div class="info-card">
+                <h3>Hard Disk Drive (HDD)</h3>
+                <p>ใช้จานแม่เหล็กหมุนในการจัดเก็บข้อมูล มีจุดเด่นที่ราคาต่อความจุค่อนข้างประหยัด เหมาะสำหรับการสำรองข้อมูลขนาดใหญ่ที่ไม่ต้องการความเร็วสูง</p>
+            </div>
+        </div>
+
+        <!-- #display: อุปกรณ์แสดงผล -->
+        <h2 id="display" class="section-title"><i class="fas fa-desktop"></i> อุปกรณ์แสดงผล (Output Devices)</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Monitor (จอภาพ)</h3>
+                <p>ทำหน้าที่รับสัญญาณดิจิทัลมาแสดงผลเป็นจุดสี (Pixels) บนหน้าจอ ทั้งในรูปแบบเทคโนโลยี LED, IPS, หรือ OLED เพื่อให้ผู้ใช้สามารถรับรู้และสั่งงานได้</p>
+            </div>
+            <div class="info-card">
+                <h3>Printer & Speaker</h3>
+                <p>เครื่องพิมพ์ทำหน้าที่แปลงข้อมูลดิจิทัลให้ออกมาอยู่ในรูปแบบเอกสารจับต้องได้ ส่วนลำโพงแปลงสัญญาณเสียงไฟฟ้าให้กลายเป็นคลื่นเสียงที่มนุษย์ได้ยิน</p>
+            </div>
+        </div>
+
+        <!-- #input: อุปกรณ์รับข้อมูล -->
+        <h2 id="input" class="section-title"><i class="fas fa-keyboard"></i> อุปกรณ์รับข้อมูล (Input Devices)</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Keyboard & Mouse</h3>
+                <p>คีย์บอร์ดรับข้อมูลประเภทตัวอักษรและคำสั่งลัด ส่วนเมาส์ทำหน้าที่ชี้ตำแหน่งบนระบบพิกัด GUI (Graphical User Interface) เพื่อเลือกหรือควบคุมการทำงาน</p>
+            </div>
+            <div class="info-card">
+                <h3>Scanner & Microphone</h3>
+                <p>สแกนเนอร์ทำหน้าที่แปลงรูปภาพเอกสารแอนะล็อกให้เป็นไฟล์ภาพดิจิทัล และไมโครโฟนทำหน้าที่รับคลื่นเสียงเพื่อบันทึกหรือประมวลผลคำสั่งเสียง</p>
+            </div>
+        </div>
+
+        <!-- #network: ระบบเครือข่าย -->
+        <h2 id="network" class="section-title"><i class="fas fa-network-wired"></i> ระบบเครือข่าย (Computer Networks)</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>LAN (Local Area Network)</h3>
+                <p>ระบบเครือข่ายภายในพื้นที่จำกัด เช่น ภายในบ้าน โรงเรียน หรือสำนักงาน เชื่อมต่อผ่านสายอีเธอร์เน็ต (สาย LAN) หรือคลื่นสัญญาณไร้สาย (Wi-Fi)</p>
+            </div>
+            <div class="info-card">
+                <h3>WAN (Wide Area Network)</h3>
+                <p>ระบบเครือข่ายบริเวณกว้างที่เชื่อมต่อระบบคอมพิวเตอร์ข้ามจังหวัด หรือข้ามประเทศเข้าด้วยกัน โดยมีเครือข่ายอินเทอร์เน็ตเป็นตัวอย่างที่เด่นชัดที่สุด</p>
+            </div>
+        </div>
+
+        <!-- #quiz: แบบทดสอบ -->
+        <h2 id="quiz" class="section-title"><i class="fas fa-book"></i> แบบทดสอบย่อย</h2>
+        <div class="quiz-box">
+            <p><strong>คำถาม:</strong> อุปกรณ์ข้อใดจัดเป็นหน่วยความจำชั่วคราว (Volatile Memory) ที่ข้อมูลจะหายไปเมื่อปิดเครื่อง?</p>
+            <label class="quiz-option"><input type="radio" name="q1"> ก. SSD</label>
+            <label class="quiz-option"><input type="radio" name="q1"> ข. RAM</label>
+            <label class="quiz-option"><input type="radio" name="q1"> ค. Hard Disk</label>
+        </div>
+
+        <!-- #author: ผู้จัดทำ -->
+        <h2 id="author" class="section-title"><i class="fas fa-address-card"></i> ข้อมูลผู้จัดทำ</h2>
+        <div class="author-card">
+            <h3><i class="fas fa-user-tie"></i>ประวัติผู้พัฒนาบทเรียน</h3>
+            <p><strong>ชื่อ-นามสกุล:</strong> นายประดิภัทร บุญต่าย</p>
+            <p><strong>แผนกวิชา:</strong> เทคโนโลยีสารสนเทศ</p>
+            <p><strong>ระดับชั้น:</strong> ปวส. 2/2</p>
+        </div>
+
+    </div>
+
+</body>
+</html> 

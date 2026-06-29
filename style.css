@@ -1,0 +1,199 @@
+/* ==========================================================================
+   1. Reset & Global Styles (ตั้งค่าเริ่มต้นและฟอนต์)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Noto Sans Thai', sans-serif;
+    scroll-behavior: smooth; /* ทำให้เวลาคลิกเมนูแล้วหน้าจอเลื่อน smooth นุ่มนวล */
+}
+
+body {
+    display: flex;
+    background: #f8fafc; /* สีพื้นหลังสว่าง โทนสบายตา */
+    color: #334155;
+}
+
+/* ==========================================================================
+   2. Sidebar Styles (กว้าง 250px / สูง 100vh / สีพื้นหลัง #1E293B)
+   ========================================================================== */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #1E293B; /* สีน้ำเงินเข้ม slate ตามกำหนด */
+    color: #ffffff;      /* ตัวอักษรสีขาว */
+    position: fixed;     /* ตรึงเมนูไว้ด้านซ้ายตลอดเวลา */
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+}
+
+.sidebar h2 {
+    text-align: center;
+    padding: 25px 20px;
+    background: #0f172a; /* ส่วนหัวเมนูใช้สีเข้มกว่าพื้นหลัง */
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+}
+
+.sidebar ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   3. Menu & Hover Effect (การจัดวาง Flexbox และการเปลี่ยนสีเมนู)
+   ========================================================================== */
+.sidebar ul li a {
+    display: flex;          /* ใช้ Flexbox จัดวางไอคอนกับข้อความ */
+    align-items: center;    /* จัดให้อยู่กึ่งกลางแนวตั้ง */
+    color: #ffffff;
+    text-decoration: none;
+    padding: 16px 20px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease; /* เอฟเฟกต์แอนิเมชันความเร็ว 0.3 วินาที */
+    border-left: 4px solid transparent; /* ขอบซ้ายโปร่งใสสำหรับเตรียมทำไฮไลต์ */
+}
+
+.sidebar ul li a i {
+    width: 30px;
+    font-size: 18px;
+    opacity: 0.8;
+}
+
+/* เอฟเฟกต์เมื่อนำเมาส์ไปชี้ (Hover Effect) */
+.sidebar ul li a:hover {
+    background: #334155;        /* เปลี่ยนสีพื้นหลังเมื่อเมาส์ชี้ */
+    padding-left: 26px;         /* ดันข้อความไปทางขวาเล็กน้อย */
+    border-left-color: #38bdf8;  /* เปลี่ยนเส้นขอบซ้ายเป็นสีฟ้าสว่าง */
+}
+
+/* ==========================================================================
+   4. Content Area Styles (ส่วนเนื้อหาหลัก ขยับหลบ Sidebar)
+   ========================================================================== */
+.content {
+    margin-left: 250px; /* เว้นระยะด้านซ้ายเท่าความกว้างของ Sidebar */
+    padding: 40px;
+    width: calc(100% - 250px); /* คำนวณความกว้างที่เหลือของหน้าจอ */
+}
+
+/* กล่องต้อนรับด้านบนสุด */
+.welcome-section {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    margin-bottom: 35px;
+}
+
+.welcome-section h1 {
+    color: #1E293B; /* แสดงหัวข้อเว็บไซต์ */
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    color: #64748b; /* แสดงข้อความต้อนรับ */
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* เส้นคั่นและหัวข้อของแต่ละหน่วยการเรียนรู้ */
+.section-title {
+    color: #1e293b;
+    margin: 40px 0 20px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ==========================================================================
+   5. Components Layout (กล่องข้อมูล, แบบทดสอบ, ข้อมูลผู้จัดทำ)
+   ========================================================================== */
+/* จัดเรียงกล่องเนื้อหาเป็นคอลัมน์อัตโนมัติด้วย CSS Grid */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.info-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    border: 1px solid #e2e8f0;
+}
+
+.info-card h3 {
+    color: #0f172a;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-card h3 i {
+    color: #38bdf8; /* สีไอคอนภายในกล่องข้อมูล */
+}
+
+.info-card p {
+    font-size: 0.95rem;
+    color: #475569;
+    line-height: 1.6;
+}
+
+/* ตกแต่งส่วนแบบทดสอบ (Quiz) */
+.quiz-box {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 15px;
+}
+
+.quiz-option {
+    display: block;
+    margin: 10px 0;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.quiz-option:hover {
+    background: #f1f5f9;
+}
+
+/* ตกแต่งกล่องข้อมูลผู้จัดทำให้น่าสนใจเป็นพิเศษ (ธีมสีเข้มตัดด้วยฟ้า) */
+.author-card {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.15);
+}
+
+.author-card h3 {
+    color: #38bdf8 !important; /* บังคับให้หัวข้อเปลี่ยนเป็นสีฟ้า */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.author-card p {
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+}
